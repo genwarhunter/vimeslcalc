@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><!DOCTYPE html>
+        <html>
+        <head>
+        <title>Калькулятор урона</title>
+</head>
+<body>
+<h2>Калькулятор урона</h2>
+Урон: <input type="number" min="1" id="dmg">
+<select id="dmgUnit"></select><br>
+DPS: <input type="number" min="1" id="dps"><br>
+HP моба: <input type="number" min="1" id="hp">
+<select id="hpUnit"></select><br>
+<button onclick="calculate()">Рассчитать</button>
+<p id="result"></p>
+
+<script>
+    fetch('/static/units.json')
+        .then(response => response.json())
+        .then(units => {
+            const dmgUnitSelect = document.getElementById('dmgUnit');
+            const hpUnitSelect = document.getElementById('hpUnit');
+            Object.keys(units).forEach(unit => {
+                const option1 = document.createElement('option');
+                option1.value = unit;
+                option1.text = unit;
+                dmgUnitSelect.add(option1);
+
+                const option2 = document.createElement('option');
+                option2.value = unit;
+                option2.text = unit;
+                hpUnitSelect.add(option2);
+            });
+        });
+
+    function calculate() {
+        var dmg = document.getElementById('dmg').value;
+        var dps = document.getElementById('dps').value;
+        var hp = document.getElementById('hp').value;
+        var dmgUnit = document.getElementById('dmgUnit').value;
+        var hpUnit = document.getElementById('hpUnit').value;
+
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "/calculate", true);
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        xhr.onreadystatechange = function() {
+            if(xhr.readyState == 4 && xhr.status == 200) {
+                document.getElementById('result').innerText = "Время убийства: " + xhr.responseText;
+            }
+        };
+        xhr.send(`dmg=${dmg}&dps=${dps}&hp=${hp}&dmgUnit=${dmgUnit}&hpUnit=${hpUnit}`);
+    }
+</script>
+</body>
+</html></title>
+</head>
+<body>
+
+</body>
+</html>
